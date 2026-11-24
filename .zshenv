@@ -12,7 +12,25 @@ fi
 ###############################################################################
 
 if [[ -e /usr/share/nvm/init-nvm.sh ]]; then
-    source /usr/share/nvm/init-nvm.sh
+    load_nvm() {
+        unset -f node nvm npx
+        source /usr/share/nvm/init-nvm.sh
+    }
+
+    node() {
+        load_nvm
+        node "$@"
+    }
+
+    nvm() {
+        load_nvm
+        nvm "$@"
+    }
+
+    npx() {
+        load_nvm
+        npx "$@"
+    }
 fi
 
 

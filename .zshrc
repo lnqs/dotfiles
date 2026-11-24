@@ -412,39 +412,21 @@ function nn() {
 #     NVM
 ###############################################################################
 
-if [[ -e /usr/share/nvm/init-nvm.sh ]]; then
-  load_nvm() {
-    unset -f node nvm npx
-    source /usr/share/nvm/init-nvm.sh
-  }
+autoload -Uz add-zsh-hook
 
-  node() {
-    load_nvm
-    node $@
-  }
+load_nvm_if_needed() {
+    [[ -f .nvmrc ]] || return
 
-  nvm() {
-    load_nvm
-    nvm $@
-  }
-
-  npx() {
-    load_nvm
-    npx $@
-  }
-
-  cd () {
-    builtin cd $*
-    if [[ -f .nvmrc ]]; then
-      nvm use
+    if (( ! $+functions[nvm] )); then
+        load_nvm
     fi
-  }
-  
-  if [[ -f .nvmrc ]]; then
-    nvm use
-  fi
-fi
 
+    nvm use
+}
+
+add-zsh-hook chpwd load_nvm_if_needed
+
+load_nvm_if_needed
 
 ###############################################################################
 #     RESTIC
