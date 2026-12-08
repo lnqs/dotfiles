@@ -1,0 +1,6 @@
+{
+  "type": "workspace_readwrite",
+  "readBoundary": "workspace",
+  "privateTmp": true,
+  "enableSharedBuildCache": true
+}
